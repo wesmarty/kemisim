@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Kemisim – Reservoir & Well Engineering Intelligence Suite. Centralized engineering ecosystem for Matrix Acidising, Cementing, Fracturing, EOR Screening, and more.">
+<title>Kemisim – Reservoir & Well Engineering Intelligence Suite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#07090f;--bg2:#0d1017;--bg3:#111520;--bg4:#161b27;
+--surface:#1a2033;--surface2:#1f263a;--surface3:#242d42;
+--border:#2a3350;--border2:#334066;
+--accent:#00d4aa;--accent2:#0099ff;--accent3:#ff6b35;
+--text:#e8edf5;--text2:#9aaac0;--text3:#5c6f8a;
+--gold:#f0c040;
+--font-head:'Rajdhani',sans-serif;
+--font-body:'Inter',sans-serif;
+--font-mono:'IBM Plex Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:15px;line-height:1.6;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(7,9,15,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);height:64px;display:flex;align-items:center;padding:0 48px;gap:32px}
+.nav-logo{font-family:var(--font-head);font-size:22px;font-weight:700;letter-spacing:2px;color:var(--text);cursor:pointer}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:24px;margin-left:auto}
+.nav-link{color:var(--text2);font-size:13px;font-weight:500;letter-spacing:0.5px;cursor:pointer;padding:6px 0;border-bottom:2px solid transparent;transition:all 0.2s;text-decoration:none}
+.nav-link:hover,.nav-link.active{color:var(--accent);border-bottom-color:var(--accent)}
+.nav-btn{background:var(--accent);color:#07090f;font-family:var(--font-head);font-size:14px;font-weight:700;letter-spacing:1px;padding:8px 24px;cursor:pointer;border:none;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:all 0.2s}
+.nav-btn:hover{background:#00ffcc;transform:translateY(-1px)}
+
+/* SECTIONS */
+section{padding-top:64px;min-height:100vh;display:none}
+section.active{display:block}
+
+/* ========== HOME ========== */
+#home{padding-top:0}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 80px 80px;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,170,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,170,0.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.hero-glow{position:absolute;top:20%;left:10%;width:600px;height:400px;background:radial-gradient(ellipse,rgba(0,212,170,0.06) 0%,transparent 70%);pointer-events:none}
+.hero-glow2{position:absolute;top:40%;right:5%;width:400px;height:300px;background:radial-gradient(ellipse,rgba(0,153,255,0.05) 0%,transparent 70%);pointer-events:none}
+.hero-eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.hero-eyebrow::before{content:'';display:block;width:40px;height:1px;background:var(--accent)}
+.hero h1{font-family:var(--font-head);font-size:clamp(48px,6vw,88px);font-weight:700;line-height:1.0;letter-spacing:-1px;margin-bottom:24px}
+.hero h1 .line2{color:var(--accent)}
+.hero p.lead{font-size:17px;color:var(--text2);max-width:640px;line-height:1.7;margin-bottom:40px}
+.hero-actions{display:flex;gap:16px;align-items:center}
+.btn-primary{background:var(--accent);color:#07090f;font-family:var(--font-head);font-size:15px;font-weight:700;letter-spacing:1px;padding:14px 36px;cursor:pointer;border:none;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:all 0.2s}
+.btn-primary:hover{background:#00ffcc;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--text);font-family:var(--font-head);font-size:15px;font-weight:600;letter-spacing:1px;padding:13px 32px;cursor:pointer;border:1px solid var(--border2);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:all 0.2s}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.hero-stats{display:flex;gap:48px;margin-top:72px;padding-top:40px;border-top:1px solid var(--border)}
+.stat{display:flex;flex-direction:column}
+.stat-num{font-family:var(--font-head);font-size:36px;font-weight:700;color:var(--accent)}
+.stat-label{font-size:12px;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+
+/* TICKER */
+.ticker{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:12px 0;overflow:hidden;position:relative}
+.ticker-inner{display:flex;gap:60px;animation:tick 30s linear infinite;white-space:nowrap}
+.ticker-item{font-family:var(--font-mono);font-size:12px;color:var(--text3);letter-spacing:1px;display:flex;align-items:center;gap:12px}
+.ticker-dot{width:6px;height:6px;background:var(--accent);display:inline-block;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* MODULE GRID */
+.modules-section{padding:100px 80px;background:var(--bg)}
+.section-header{margin-bottom:60px}
+.section-eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:12px}
+.section-title{font-family:var(--font-head);font-size:clamp(32px,4vw,52px);font-weight:700;letter-spacing:-0.5px}
+.section-title span{color:var(--accent)}
+.section-sub{font-size:16px;color:var(--text2);max-width:600px;margin-top:12px;line-height:1.7}
+.module-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--border)}
+.module-card{background:var(--bg2);padding:32px 28px;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden}
+.module-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 0.3s}
+.module-card:hover{background:var(--bg3)}
+.module-card:hover::before{transform:scaleX(1)}
+.module-num{font-family:var(--font-mono);font-size:11px;color:var(--text3);letter-spacing:2px;margin-bottom:16px}
+.module-name{font-family:var(--font-head);font-size:20px;font-weight:700;letter-spacing:0.5px;margin-bottom:6px}
+.module-sub{font-family:var(--font-mono);font-size:11px;color:var(--accent);letter-spacing:2px;margin-bottom:16px}
+.module-desc{font-size:13px;color:var(--text2);line-height:1.6}
+.module-domain{font-family:var(--font-mono);font-size:10px;color:var(--text3);margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+
+/* ABOUT */
+.about-section{padding:100px 80px;background:var(--bg2);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-visual{position:relative}
+.about-diagram{width:100%;background:var(--bg3);border:1px solid var(--border);padding:40px;clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px)}
+.diagram-center{text-align:center;padding:20px;border:1px solid var(--accent);background:rgba(0,212,170,0.05);margin-bottom:24px}
+.diagram-center-title{font-family:var(--font-head);font-size:22px;font-weight:700;color:var(--accent);letter-spacing:2px}
+.diagram-spokes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.diagram-spoke{background:var(--bg4);border:1px solid var(--border);padding:10px 14px;font-family:var(--font-mono);font-size:11px;color:var(--text2);letter-spacing:1px}
+.about-content .section-eyebrow{margin-bottom:16px}
+.about-content h2{font-family:var(--font-head);font-size:42px;font-weight:700;line-height:1.1;margin-bottom:24px}
+.about-content p{color:var(--text2);line-height:1.8;margin-bottom:20px}
+.about-pillars{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.pillar{padding:20px;background:var(--bg3);border-left:2px solid var(--accent)}
+.pillar-title{font-family:var(--font-head);font-size:16px;font-weight:700;margin-bottom:6px}
+.pillar-text{font-size:13px;color:var(--text2)}
+
+/* CONTACT */
+.contact-section{padding:100px 80px;background:var(--bg);display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.contact-form{background:var(--bg2);border:1px solid var(--border);padding:40px;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+.form-group{margin-bottom:20px}
+.form-label{font-family:var(--font-mono);font-size:11px;letter-spacing:2px;color:var(--text3);text-transform:uppercase;display:block;margin-bottom:8px}
+.form-input,.form-select,.form-textarea{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-family:var(--font-body);font-size:14px;padding:12px 16px;outline:none;transition:border-color 0.2s}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--accent)}
+.form-textarea{resize:vertical;min-height:120px}
+.form-select option{background:var(--bg3)}
+.contact-info h3{font-family:var(--font-head);font-size:32px;font-weight:700;margin-bottom:16px}
+.contact-info p{color:var(--text2);line-height:1.8;margin-bottom:32px}
+.contact-detail{display:flex;gap:16px;align-items:flex-start;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.cd-label{font-family:var(--font-mono);font-size:11px;color:var(--accent);letter-spacing:2px;margin-bottom:4px}
+.cd-value{font-size:14px;color:var(--text2)}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:40px 80px;display:flex;align-items:center;justify-content:space-between}
+.footer-logo{font-family:var(--font-head);font-size:20px;font-weight:700;letter-spacing:2px}
+.footer-logo span{color:var(--accent)}
+.footer-text{font-size:12px;color:var(--text3)}
+
+/* ========== ADMIN ========== */
+#admin{padding-top:0;min-height:100vh}
+.admin-login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:40px}
+.admin-login-box{width:100%;max-width:440px;background:var(--bg2);border:1px solid var(--border);padding:48px;clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px)}
+.admin-login-logo{font-family:var(--font-head);font-size:24px;font-weight:700;letter-spacing:3px;margin-bottom:8px}
+.admin-login-logo span{color:var(--accent)}
+.admin-login-sub{font-family:var(--font-mono);font-size:11px;color:var(--text3);letter-spacing:2px;margin-bottom:40px}
+.login-error{color:#ff4a4a;font-size:13px;margin-top:-8px;margin-bottom:16px;display:none}
+
+.admin-panel{display:none;min-height:100vh;background:var(--bg)}
+.admin-topbar{height:56px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 32px;gap:24px}
+.admin-title{font-family:var(--font-head);font-size:16px;font-weight:700;letter-spacing:2px}
+.admin-title span{color:var(--accent)}
+.admin-badge{font-family:var(--font-mono);font-size:10px;background:rgba(0,212,170,0.15);color:var(--accent);padding:3px 10px;letter-spacing:1px;border:1px solid rgba(0,212,170,0.3)}
+.admin-logout{margin-left:auto;font-family:var(--font-mono);font-size:11px;color:var(--text3);cursor:pointer;letter-spacing:1px;border:1px solid var(--border);padding:6px 16px;transition:all 0.2s}
+.admin-logout:hover{border-color:var(--accent3);color:var(--accent3)}
+.admin-body{display:grid;grid-template-columns:220px 1fr;height:calc(100vh - 56px)}
+.admin-sidebar{background:var(--bg2);border-right:1px solid var(--border);padding:24px 0}
+.admin-nav-item{padding:12px 24px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:10px;color:var(--text2);transition:all 0.2s;border-left:2px solid transparent}
+.admin-nav-item:hover{background:var(--bg3);color:var(--text)}
+.admin-nav-item.active{background:var(--bg3);color:var(--accent);border-left-color:var(--accent)}
+.admin-nav-dot{width:6px;height:6px;background:currentColor;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.admin-content{padding:32px;overflow-y:auto}
+.admin-section{display:none}
+.admin-section.active{display:block}
+.admin-section-title{font-family:var(--font-head);font-size:24px;font-weight:700;margin-bottom:24px;letter-spacing:0.5px}
+.admin-card{background:var(--bg2);border:1px solid var(--border);padding:24px;margin-bottom:20px}
+.admin-table{width:100%;border-collapse:collapse;font-size:13px}
+.admin-table th{text-align:left;font-family:var(--font-mono);font-size:10px;letter-spacing:2px;color:var(--text3);padding:8px 16px;border-bottom:1px solid var(--border);text-transform:uppercase}
+.admin-table td{padding:12px 16px;border-bottom:1px solid var(--border);color:var(--text2)}
+.admin-table tr:hover td{background:var(--bg3);color:var(--text)}
+.user-status{display:inline-block;padding:3px 10px;font-family:var(--font-mono);font-size:10px;letter-spacing:1px}
+.status-active{background:rgba(0,212,170,0.1);color:var(--accent);border:1px solid rgba(0,212,170,0.3)}
+.status-inactive{background:rgba(255,74,74,0.1);color:#ff4a4a;border:1px solid rgba(255,74,74,0.3)}
+.admin-modules-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.mod-tag{font-family:var(--font-mono);font-size:10px;padding:3px 10px;background:rgba(0,153,255,0.1);color:var(--accent2);border:1px solid rgba(0,153,255,0.3);letter-spacing:1px}
+.btn-sm{font-family:var(--font-mono);font-size:11px;padding:6px 16px;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text2);letter-spacing:1px;transition:all 0.2s}
+.btn-sm:hover{border-color:var(--accent);color:var(--accent)}
+.btn-sm.danger:hover{border-color:#ff4a4a;color:#ff4a4a}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat-card{background:var(--bg2);border:1px solid var(--border);padding:20px 24px;border-left:2px solid var(--accent)}
+.stat-card-num{font-family:var(--font-head);font-size:32px;font-weight:700;color:var(--accent)}
+.stat-card-label{font-family:var(--font-mono);font-size:11px;color:var(--text3);letter-spacing:1px;margin-top:4px}
+
+/* USER FORM */
+.user-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.module-checkboxes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.mod-check{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--bg3);border:1px solid var(--border);cursor:pointer;transition:all 0.2s;font-size:12px;color:var(--text2)}
+.mod-check input[type=checkbox]{accent-color:var(--accent);width:14px;height:14px}
+.mod-check:has(input:checked){border-color:var(--accent);background:rgba(0,212,170,0.05);color:var(--accent)}
+
+/* ========== USER DASHBOARD ========== */
+#dashboard{padding-top:0;min-height:100vh}
+.user-login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:40px}
+.user-login-box{width:100%;max-width:440px;background:var(--bg2);border:1px solid var(--border);padding:48px;clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px)}
+
+.user-panel{display:none;min-height:100vh;background:var(--bg)}
+.user-topbar{height:56px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 32px;gap:20px}
+.user-body{display:grid;grid-template-columns:200px 1fr;height:calc(100vh - 56px)}
+.user-sidebar{background:var(--bg2);border-right:1px solid var(--border);padding:20px 0;display:flex;flex-direction:column}
+.user-nav-item{padding:11px 20px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:10px;color:var(--text2);transition:all 0.2s;border-left:2px solid transparent}
+.user-nav-item:hover{background:var(--bg3);color:var(--text)}
+.user-nav-item.active{background:var(--bg3);color:var(--accent);border-left-color:var(--accent)}
+.user-content{padding:28px;overflow-y:auto;height:calc(100vh - 56px)}
+.user-section{display:none}
+.user-section.active{display:block}
+
+/* MODULE CARDS FOR DASHBOARD */
+.dash-module-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px}
+.dash-module-card{background:var(--bg2);border:1px solid var(--border);padding:24px 20px;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden}
+.dash-module-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 0.3s}
+.dash-module-card:hover{background:var(--bg3);transform:translateY(-2px)}
+.dash-module-card:hover::after{transform:scaleX(1)}
+.dash-module-card.locked{opacity:0.4;cursor:not-allowed}
+.dash-module-card.locked:hover{transform:none}
+.dash-mod-code{font-family:var(--font-mono);font-size:10px;color:var(--accent);letter-spacing:2px;margin-bottom:8px}
+.dash-mod-name{font-family:var(--font-head);font-size:17px;font-weight:700;margin-bottom:6px}
+.dash-mod-desc{font-size:12px;color:var(--text2);line-height:1.5}
+.dash-mod-domain{font-family:var(--font-mono);font-size:10px;color:var(--text3);margin-top:14px}
+.dash-mod-action{margin-top:14px;font-family:var(--font-mono);font-size:11px;color:var(--accent);letter-spacing:1px;display:flex;align-items:center;gap:6px}
+.dash-mod-action::after{content:'→';transition:transform 0.2s}
+.dash-module-card:hover .dash-mod-action::after{transform:translateX(4px)}
+.locked-badge{background:rgba(255,107,53,0.15);color:var(--accent3);border:1px solid rgba(255,107,53,0.3);font-family:var(--font-mono);font-size:10px;padding:2px 8px;display:inline-block;margin-top:10px;letter-spacing:1px}
+
+/* WELCOME BANNER */
+.welcome-banner{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--accent);padding:20px 24px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between}
+.welcome-text h2{font-family:var(--font-head);font-size:22px;font-weight:700}
+.welcome-text p{font-size:13px;color:var(--text2);margin-top:4px}
+.user-info{text-align:right}
+.user-company{font-family:var(--font-mono);font-size:11px;color:var(--accent);letter-spacing:1px}
+.user-plan{font-family:var(--font-mono);font-size:10px;color:var(--text3);margin-top:4px}
+
+/* SUPPORT CHAT */
+.support-chat{background:var(--bg2);border:1px solid var(--border);height:calc(100vh - 180px);display:flex;flex-direction:column}
+.chat-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.chat-avatar{width:36px;height:36px;background:rgba(0,212,170,0.15);border:1px solid rgba(0,212,170,0.4);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:14px;font-weight:700;color:var(--accent)}
+.chat-name{font-family:var(--font-head);font-size:15px;font-weight:700}
+.chat-status{font-size:12px;color:var(--accent);display:flex;align-items:center;gap:6px}
+.chat-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.chat-messages{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.chat-msg{max-width:80%;display:flex;flex-direction:column;gap:4px}
+.chat-msg.user{align-self:flex-end;align-items:flex-end}
+.chat-msg.bot{align-self:flex-start;align-items:flex-start}
+.msg-bubble{padding:10px 14px;font-size:13px;line-height:1.6}
+.bot .msg-bubble{background:var(--bg3);border:1px solid var(--border);border-radius:0 8px 8px 8px;color:var(--text)}
+.user .msg-bubble{background:rgba(0,212,170,0.15);border:1px solid rgba(0,212,170,0.3);border-radius:8px 0 8px 8px;color:var(--text)}
+.msg-time{font-family:var(--font-mono);font-size:10px;color:var(--text3)}
+.chat-input-row{padding:16px 20px;border-top:1px solid var(--border);display:flex;gap:12px}
+.chat-input{flex:1;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-family:var(--font-body);font-size:14px;padding:10px 14px;outline:none;transition:border-color 0.2s}
+.chat-input:focus{border-color:var(--accent)}
+.chat-send{background:var(--accent);color:#07090f;font-family:var(--font-head);font-size:14px;font-weight:700;padding:10px 24px;cursor:pointer;border:none;letter-spacing:1px;transition:all 0.2s}
+.chat-send:hover{background:#00ffcc}
+.chat-suggestions{padding:0 20px 12px;display:flex;flex-wrap:wrap;gap:8px}
+.chat-suggestion{font-family:var(--font-mono);font-size:11px;padding:5px 12px;background:var(--bg3);border:1px solid var(--border);color:var(--text2);cursor:pointer;transition:all 0.2s;letter-spacing:0.5px}
+.chat-suggestion:hover{border-color:var(--accent);color:var(--accent)}
+
+/* PROFILE */
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.profile-card{background:var(--bg2);border:1px solid var(--border);padding:24px}
+.profile-card-title{font-family:var(--font-mono);font-size:11px;letter-spacing:2px;color:var(--text3);text-transform:uppercase;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+
+/* TYPING INDICATOR */
+.typing{display:flex;gap:4px;padding:12px 14px;background:var(--bg3);border:1px solid var(--border);align-self:flex-start;border-radius:0 8px 8px 8px}
+.typing span{width:6px;height:6px;background:var(--text3);border-radius:50%;animation:typing 1.2s infinite}
+.typing span:nth-child(2){animation-delay:0.2s}
+.typing span:nth-child(3){animation-delay:0.4s}
+@keyframes typing{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+
+/* MODAL OVERLAY */
+.modal-overlay{position:fixed;inset:0;background:rgba(7,9,15,0.9);z-index:2000;display:none;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border);padding:40px;width:100%;max-width:600px;max-height:90vh;overflow-y:auto;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+.modal-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px}
+.modal-title{font-family:var(--font-head);font-size:22px;font-weight:700}
+.modal-close{background:none;border:none;color:var(--text3);font-size:20px;cursor:pointer;line-height:1;padding:4px}
+.modal-close:hover{color:var(--accent3)}
+
+/* PAGE NAV TABS */
+.page-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:40px}
+.page-tab{padding:12px 24px;font-family:var(--font-head);font-size:14px;font-weight:600;letter-spacing:1px;cursor:pointer;color:var(--text3);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all 0.2s;text-transform:uppercase}
+.page-tab:hover{color:var(--text)}
+.page-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* RFQ */
+.rfq-form{max-width:700px}
+
+/* NOTIFICATION */
+.notify{position:fixed;bottom:24px;right:24px;background:var(--bg2);border:1px solid var(--accent);padding:14px 20px;font-size:13px;z-index:9999;display:none;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.notify.show{display:block}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-logo" onclick="showPage('home')">KEMISIM<span>.</span></div>
+  <div class="nav-links">
+    <a class="nav-link active" onclick="showPage('home');scrollTo('modules')">Modules</a>
+    <a class="nav-link" onclick="showPage('home');scrollTo('about')">About</a>
+    <a class="nav-link" onclick="showPage('home');scrollTo('contact')">Contact</a>
+    <a class="nav-link" onclick="showPage('home');scrollTo('rfq')">Request Quote</a>
+  </div>
+  <button class="nav-btn" onclick="showPage('dashboard')">Client Login</button>
+</nav>
+
+<!-- ============================== HOME ============================== -->
+<section id="home" class="active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+    <div class="hero-eyebrow">Reservoir & Well Engineering Intelligence</div>
+    <h1>KEMISIM<br><span class="line2">Engineering Suite</span></h1>
+    <p class="lead">A centralized engineering intelligence ecosystem where reservoir and well engineering teams access multiple simulation modules from a single secure platform — designed for precision, built for performance.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="scrollTo('modules')">Explore Modules</button>
+      <button class="btn-outline" onclick="scrollTo('rfq')">Request a Quote</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">8</span><span class="stat-label">Engineering Modules</span></div>
+      <div class="stat"><span class="stat-num">ISO</span><span class="stat-label">Compliant Platform</span></div>
+      <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">Technical Support</span></div>
+      <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Secure Access Control</span></div>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner" id="ticker">
+      <div class="ticker-item"><span class="ticker-dot"></span>StimOPTI — Matrix Acidising</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>CemOPTI — Cementing</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>FracOPTI — Hydraulic Fracturing</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>ScaleOPTI — SI Squeeze</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>WaterOPTI — Water Shutoff</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>CTOPTI — Coil Tubing</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>EorOPTI — EOR Screening</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>AnalogueOPTI — Reservoir Analogue</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>StimOPTI — Matrix Acidising</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>CemOPTI — Cementing</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>FracOPTI — Hydraulic Fracturing</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>ScaleOPTI — SI Squeeze</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>WaterOPTI — Water Shutoff</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>CTOPTI — Coil Tubing</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>EorOPTI — EOR Screening</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>AnalogueOPTI — Reservoir Analogue</div>
+    </div>
+  </div>
+
+  <!-- MODULES -->
+  <div class="modules-section" id="modules">
+    <div class="section-header">
+      <div class="section-eyebrow">Engineering Modules</div>
+      <h2 class="section-title">Eight Specialised <span>Simulation Engines</span></h2>
+      <p class="section-sub">Each module is purpose-built for a specific well intervention or reservoir engineering discipline, hosted on dedicated subdomains for isolated performance and security.</p>
+    </div>
+    <div class="module-grid">
+      <div class="module-card"><div class="module-num">01 / 08</div><div class="module-name">Matrix Acidising</div><div class="module-sub">StimOPTI</div><div class="module-desc">Comprehensive wellbore stimulation design for carbonate and sandstone formations. Optimise acid volume, pump rate, and placement strategy to maximise skin removal and injectivity improvement.</div><div class="module-domain">stimopti.kemisim.com</div></div>
+      <div class="module-card"><div class="module-num">02 / 08</div><div class="module-name">Cementing</div><div class="module-sub">CemOPTI</div><div class="module-desc">Full-cycle cementing simulation from slurry design to zonal isolation verification. Model displacement efficiency, free water development, and long-term cement sheath integrity under downhole conditions.</div><div class="module-domain">cemopti.kemisim.com</div></div>
+      <div class="module-card"><div class="module-num">03 / 08</div><div class="module-name">Fracturing</div><div class="module-sub">FracOPTI</div><div class="module-desc">Advanced hydraulic fracture propagation modelling for unconventional and conventional reservoirs. Simulate fracture geometry, proppant transport, and post-frac production performance under complex stress regimes.</div><div class="module-domain">fracopti.kemisim.com</div></div>
+      <div class="module-card"><div class="module-num">04 / 08</div><div class="module-name">SI Squeeze</div><div class="module-sub">ScaleOPTI</div><div class="module-desc">Scale inhibitor squeeze treatment design and lifetime prediction. Quantify inhibitor retention, determine minimum inhibitory concentration profiles, and forecast treatment intervals to optimise production chemistry programmes.</div><div class="module-domain">scaleopti.kemisim.com</div></div>
+      <div class="module-card"><div class="module-num">05 / 08</div><div class="module-name">Water Shutoff</div><div class="module-sub">WaterOPTI</div><div class="module-desc">Conformance control treatment selection and design for excessive water production. Evaluate gel systems, polymer placement, and mechanical isolation options with production response forecasting and economic screening.</div><div class="module-domain">wateropti.kemisim.com</div></div>
+      <div class="module-card"><div class="module-num">06 / 08</div><div class="module-name">Coil Tubing</div><div class="module-sub">CTOPTI</div><div class="module-desc">Coiled tubing operations planning with hydraulic and mechanical simulations. Optimise fluid systems for matrix washing, nitrogen lift, and stimulation operations across deviated and horizontal wellbore geometries.</div><div class="module-domain">ctopti.kemisim.com</div></div>
+      <div class="module-card"><div class="module-num">07 / 08</div><div class="module-name">EOR Screening</div><div class="module-sub">EorOPTI</div><div class="module-desc">Systematic enhanced oil recovery candidate identification and technical screening. Evaluate thermal, chemical, and miscible flood applicability against reservoir fluid and rock properties to prioritise development investments.</div><div class="module-domain">eoropti.kemisim.com</div></div>
+      <div class="module-card"><div class="module-num">08 / 08</div><div class="module-name">AnaloguePRO</div><div class="module-sub">AnalogueOPTI</div><div class="module-desc">Reservoir analogue database search and production performance benchmarking. Identify statistically similar fields to establish type curves, validate forecast assumptions, and support portfolio investment decisions.</div><div class="module-domain">analogueopti.kemisim.com</div></div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="about-section" id="about">
+    <div class="about-visual">
+      <div class="about-diagram">
+        <div class="diagram-center">
+          <div class="diagram-center-title">KEMISIM CORE</div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--text2);margin-top:6px;letter-spacing:1px">Unified Access Platform</div>
+        </div>
+        <div class="diagram-spokes">
+          <div class="diagram-spoke">◆ StimOPTI</div>
+          <div class="diagram-spoke">◆ CemOPTI</div>
+          <div class="diagram-spoke">◆ FracOPTI</div>
+          <div class="diagram-spoke">◆ ScaleOPTI</div>
+          <div class="diagram-spoke">◆ WaterOPTI</div>
+          <div class="diagram-spoke">◆ CTOPTI</div>
+          <div class="diagram-spoke">◆ EorOPTI</div>
+          <div class="diagram-spoke">◆ AnalogueOPTI</div>
+        </div>
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);display:flex;justify-content:space-between">
+          <div style="font-family:var(--font-mono);font-size:10px;color:var(--text3);letter-spacing:1px">SECURE SSO ACCESS</div>
+          <div style="font-family:var(--font-mono);font-size:10px;color:var(--accent);letter-spacing:1px">ROLE-BASED CONTROL</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-content">
+      <div class="section-eyebrow">About Kemisim</div>
+      <h2>Engineering Intelligence, <span style="color:var(--accent)">Centralised</span></h2>
+      <p>Kemisim is developed by Kemiserve Engineering — a specialist reservoir and well engineering consultancy with decades of field experience across the Middle East, North Africa, and Southeast Asia. We built Kemisim because the industry needed a better way to deploy, manage, and access simulation tools.</p>
+      <p>Rather than maintaining multiple disconnected software installations, Kemisim provides a single, secure gateway to eight purpose-built simulation engines. Each module is developed to the same rigorous engineering standards, validated against published field cases and laboratory data.</p>
+      <div class="about-pillars">
+        <div class="pillar"><div class="pillar-title">Secure Platform</div><div class="pillar-text">Role-based access control with audit trails and session management for enterprise compliance.</div></div>
+        <div class="pillar"><div class="pillar-title">Field Validated</div><div class="pillar-text">Every module is calibrated against real-world field data from producing wells across multiple basins.</div></div>
+        <div class="pillar"><div class="pillar-title">Module Isolation</div><div class="pillar-text">Each simulation engine runs on a dedicated subdomain with independent compute resources.</div></div>
+        <div class="pillar"><div class="pillar-title">Expert Support</div><div class="pillar-text">Direct access to reservoir and well engineering specialists for application guidance and interpretation.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RFQ -->
+  <div class="modules-section" id="rfq" style="background:var(--bg2)">
+    <div class="section-header">
+      <div class="section-eyebrow">Commercial Enquiries</div>
+      <h2 class="section-title">Request a <span>Quote</span></h2>
+      <p class="section-sub">Kemisim is available under flexible subscription models — per-module, suite, or enterprise licensing. Complete the form below and our team will respond within one business day.</p>
+    </div>
+    <div class="rfq-form">
+      <div class="contact-form">
+        <div class="user-form-grid">
+          <div class="form-group"><label class="form-label">Company Name</label><input class="form-input" type="text" placeholder="Your organisation"></div>
+          <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" type="text" placeholder="Contact person"></div>
+          <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" type="email" placeholder="work@company.com"></div>
+          <div class="form-group"><label class="form-label">Phone</label><input class="form-input" type="tel" placeholder="+1 000 000 0000"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Modules of Interest</label>
+          <div class="module-checkboxes">
+            <label class="mod-check"><input type="checkbox"> StimOPTI</label>
+            <label class="mod-check"><input type="checkbox"> CemOPTI</label>
+            <label class="mod-check"><input type="checkbox"> FracOPTI</label>
+            <label class="mod-check"><input type="checkbox"> ScaleOPTI</label>
+            <label class="mod-check"><input type="checkbox"> WaterOPTI</label>
+            <label class="mod-check"><input type="checkbox"> CTOPTI</label>
+            <label class="mod-check"><input type="checkbox"> EorOPTI</label>
+            <label class="mod-check"><input type="checkbox"> AnalogueOPTI</label>
+          </div>
+        </div>
+        <div class="form-group"><label class="form-label">Number of Users</label>
+          <select class="form-select"><option>1 – 5 users</option><option>6 – 20 users</option><option>21 – 50 users</option><option>50+ users (Enterprise)</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">Additional Requirements</label><textarea class="form-textarea" placeholder="Describe your project scope, integration needs, or any specific requirements…"></textarea></div>
+        <button class="btn-primary" onclick="showNotify('Quote request submitted — our team will contact you within 1 business day.')">Submit Request</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact-section" id="contact">
+    <div class="contact-info">
+      <div class="section-eyebrow">Get in Touch</div>
+      <h3>Talk to Our <span style="color:var(--accent)">Engineering Team</span></h3>
+      <p>Whether you have a technical question about module capabilities, need a demonstration for your team, or want to discuss a custom deployment — our engineers are available to help.</p>
+      <div class="contact-detail"><div><div class="cd-label">Email</div><div class="cd-value">info@kemiserve.com</div></div></div>
+      <div class="contact-detail"><div><div class="cd-label">Platform</div><div class="cd-value">kemisim.com</div></div></div>
+      <div class="contact-detail"><div><div class="cd-label">Support Portal</div><div class="cd-value">Available inside the client dashboard</div></div></div>
+    </div>
+    <div>
+      <div class="contact-form">
+        <div class="form-group"><label class="form-label">Your Name</label><input class="form-input" type="text" placeholder="Full name"></div>
+        <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="your@email.com"></div>
+        <div class="form-group"><label class="form-label">Subject</label>
+          <select class="form-select"><option>General Enquiry</option><option>Technical Question</option><option>Request a Demo</option><option>Partnership</option><option>Other</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" placeholder="Your message…"></textarea></div>
+        <button class="btn-primary" onclick="showNotify('Message sent — we will get back to you shortly.')">Send Message</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">KEMISIM<span>.</span></div>
+    <div class="footer-text">© 2025 Kemiserve Engineering. Reservoir & Well Engineering Intelligence Suite. All rights reserved.</div>
+    <div style="display:flex;gap:16px">
+      <span class="nav-link" style="cursor:pointer" onclick="showPage('admin')">Admin</span>
+      <span class="nav-link" style="cursor:pointer" onclick="showPage('dashboard')">Client Login</span>
+    </div>
+  </footer>
+</section>
+
+<!-- ============================== ADMIN ============================== -->
+<section id="admin">
+  <!-- Login -->
+  <div class="admin-login" id="admin-login">
+    <div class="admin-login-box">
+      <div class="admin-login-logo">KEMISIM<span>.</span></div>
+      <div class="admin-login-sub">ADMINISTRATOR PORTAL</div>
+      <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" type="email" id="admin-email" placeholder="info@kemiserve.com"></div>
+      <div class="form-group"><label class="form-label">Password</label><input class="form-input" type="password" id="admin-pass" placeholder="••••••••••"></div>
+      <div class="login-error" id="admin-error">Invalid credentials. Please try again.</div>
+      <button class="btn-primary" style="width:100%;margin-top:8px" onclick="adminLogin()">Sign In to Admin Panel</button>
+      <div style="margin-top:16px;text-align:center"><span class="nav-link" onclick="showPage('home')" style="font-size:12px">← Back to website</span></div>
+    </div>
+  </div>
+  <!-- Panel -->
+  <div class="admin-panel" id="admin-panel">
+    <div class="admin-topbar">
+      <div class="admin-title">KEMISIM<span>.</span></div>
+      <div class="admin-badge">ADMIN CONSOLE</div>
+      <div style="margin-left:auto;font-family:var(--font-mono);font-size:11px;color:var(--text3)">info@kemiserve.com</div>
+      <div class="admin-logout" onclick="adminLogout()">Sign Out</div>
+    </div>
+    <div class="admin-body">
+      <div class="admin-sidebar">
+        <div class="admin-nav-item active" onclick="adminNav('overview')"><span class="admin-nav-dot"></span>Overview</div>
+        <div class="admin-nav-item" onclick="adminNav('users')"><span class="admin-nav-dot"></span>User Management</div>
+        <div class="admin-nav-item" onclick="adminNav('adduser')"><span class="admin-nav-dot"></span>Add New User</div>
+        <div class="admin-nav-item" onclick="adminNav('modules')"><span class="admin-nav-dot"></span>Module Registry</div>
+        <div class="admin-nav-item" onclick="adminNav('audit')"><span class="admin-nav-dot"></span>Audit Log</div>
+      </div>
+      <div class="admin-content">
+
+        <!-- OVERVIEW -->
+        <div class="admin-section active" id="admin-overview">
+          <div class="admin-section-title">Platform Overview</div>
+          <div class="stats-row">
+            <div class="stat-card"><div class="stat-card-num">12</div><div class="stat-card-label">Active Users</div></div>
+            <div class="stat-card" style="border-left-color:var(--accent2)"><div class="stat-card-num" style="color:var(--accent2)">8</div><div class="stat-card-label">Active Modules</div></div>
+            <div class="stat-card" style="border-left-color:var(--gold)"><div class="stat-card-num" style="color:var(--gold)">4</div><div class="stat-card-label">Organisations</div></div>
+            <div class="stat-card" style="border-left-color:var(--accent3)"><div class="stat-card-num" style="color:var(--accent3)">2</div><div class="stat-card-label">Pending Requests</div></div>
+          </div>
+          <div class="admin-card">
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--text3);letter-spacing:2px;margin-bottom:16px;text-transform:uppercase">Recent Activity</div>
+            <table class="admin-table">
+              <thead><tr><th>Time</th><th>User</th><th>Event</th><th>Module</th></tr></thead>
+              <tbody>
+                <tr><td>14:32</td><td>a.al-rashid</td><td>Session started</td><td>StimOPTI</td></tr>
+                <tr><td>13:18</td><td>m.chen</td><td>Simulation run</td><td>FracOPTI</td></tr>
+                <tr><td>11:55</td><td>p.okonkwo</td><td>Report exported</td><td>EorOPTI</td></tr>
+                <tr><td>09:40</td><td>s.petrov</td><td>Session ended</td><td>CemOPTI</td></tr>
+                <tr><td>08:15</td><td>a.al-rashid</td><td>Password changed</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- USERS -->
+        <div class="admin-section" id="admin-users">
+          <div class="admin-section-title">User Management</div>
+          <div class="admin-card">
+            <table class="admin-table" id="users-table">
+              <thead><tr><th>Username</th><th>Email</th><th>Organisation</th><th>Modules</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="users-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ADD USER -->
+        <div class="admin-section" id="admin-adduser">
+          <div class="admin-section-title">Add New User</div>
+          <div class="admin-card">
+            <div class="user-form-grid">
+              <div class="form-group"><label class="form-label">Username</label><input class="form-input" type="text" id="new-username" placeholder="firstname.lastname"></div>
+              <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" id="new-email" placeholder="user@company.com"></div>
+              <div class="form-group"><label class="form-label">Password</label><input class="form-input" type="text" id="new-pass" placeholder="Temporary password"></div>
+              <div class="form-group"><label class="form-label">Organisation</label><input class="form-input" type="text" id="new-org" placeholder="Company name"></div>
+            </div>
+            <div class="form-group" style="margin-top:8px">
+              <label class="form-label">Module Access</label>
+              <div class="module-checkboxes" id="new-modules">
+                <label class="mod-check"><input type="checkbox" value="StimOPTI"> StimOPTI</label>
+                <label class="mod-check"><input type="checkbox" value="CemOPTI"> CemOPTI</label>
+                <label class="mod-check"><input type="checkbox" value="FracOPTI"> FracOPTI</label>
+                <label class="mod-check"><input type="checkbox" value="ScaleOPTI"> ScaleOPTI</label>
+                <label class="mod-check"><input type="checkbox" value="WaterOPTI"> WaterOPTI</label>
+                <label class="mod-check"><input type="checkbox" value="CTOPTI"> CTOPTI</label>
+                <label class="mod-check"><input type="checkbox" value="EorOPTI"> EorOPTI</label>
+                <label class="mod-check"><input type="checkbox" value="AnalogueOPTI"> AnalogueOPTI</label>
+              </div>
+            </div>
+            <div style="margin-top:20px;display:flex;gap:12px">
+              <button class="btn-primary" onclick="addUser()">Create User Account</button>
+              <button class="btn-outline" onclick="clearUserForm()">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULES -->
+        <div class="admin-section" id="admin-modules">
+          <div class="admin-section-title">Module Registry</div>
+          <div class="admin-card">
+            <table class="admin-table">
+              <thead><tr><th>#</th><th>Module Name</th><th>Code</th><th>Subdomain</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>01</td><td>Matrix Acidising</td><td>StimOPTI</td><td>stimopti.kemisim.com</td><td><span class="user-status status-active">ONLINE</span></td></tr>
+                <tr><td>02</td><td>Cementing</td><td>CemOPTI</td><td>cemopti.kemisim.com</td><td><span class="user-status status-active">ONLINE</span></td></tr>
+                <tr><td>03</td><td>Fracturing</td><td>FracOPTI</td><td>fracopti.kemisim.com</td><td><span class="user-status status-active">ONLINE</span></td></tr>
+                <tr><td>04</td><td>SI Squeeze</td><td>ScaleOPTI</td><td>scaleopti.kemisim.com</td><td><span class="user-status status-active">ONLINE</span></td></tr>
+                <tr><td>05</td><td>Water Shutoff</td><td>WaterOPTI</td><td>wateropti.kemisim.com</td><td><span class="user-status status-active">ONLINE</span></td></tr>
+                <tr><td>06</td><td>Coil Tubing</td><td>CTOPTI</td><td>ctopti.kemisim.com</td><td><span class="user-status status-active">ONLINE</span></td></tr>
+                <tr><td>07</td><td>EOR Screening</td><td>EorOPTI</td><td>eoropti.kemisim.com</td><td><span class="user-status status-active">ONLINE</span></td></tr>
+                <tr><td>08</td><td>AnaloguePRO</td><td>AnalogueOPTI</td><td>analogueopti.kemisim.com</td><td><span class="user-status status-active">ONLINE</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- AUDIT -->
+        <div class="admin-section" id="admin-audit">
+          <div class="admin-section-title">Audit Log</div>
+          <div class="admin-card">
+            <table class="admin-table">
+              <thead><tr><th>Date/Time</th><th>User</th><th>IP</th><th>Action</th><th>Module</th></tr></thead>
+              <tbody>
+                <tr><td>2025-06-12 14:32</td><td>a.al-rashid</td><td>41.204.x.x</td><td>LOGIN</td><td>—</td></tr>
+                <tr><td>2025-06-12 13:18</td><td>m.chen</td><td>122.19.x.x</td><td>MODULE_ACCESS</td><td>FracOPTI</td></tr>
+                <tr><td>2025-06-12 11:55</td><td>p.okonkwo</td><td>197.18.x.x</td><td>EXPORT</td><td>EorOPTI</td></tr>
+                <tr><td>2025-06-12 09:40</td><td>s.petrov</td><td>84.53.x.x</td><td>LOGOUT</td><td>CemOPTI</td></tr>
+                <tr><td>2025-06-11 17:22</td><td>a.al-rashid</td><td>41.204.x.x</td><td>PASSWD_CHANGE</td><td>—</td></tr>
+                <tr><td>2025-06-11 15:10</td><td>l.garcia</td><td>77.45.x.x</td><td>LOGIN</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== DASHBOARD ============================== -->
+<section id="dashboard">
+  <!-- Login -->
+  <div class="user-login" id="user-login">
+    <div class="user-login-box">
+      <div class="admin-login-logo">KEMISIM<span>.</span></div>
+      <div class="admin-login-sub">CLIENT PORTAL — SECURE LOGIN</div>
+      <div class="form-group"><label class="form-label">Username</label><input class="form-input" type="text" id="user-uname" placeholder="firstname.lastname"></div>
+      <div class="form-group"><label class="form-label">Password</label><input class="form-input" type="password" id="user-pass" placeholder="••••••••••"></div>
+      <div class="login-error" id="user-error">Invalid credentials. Please try again.</div>
+      <button class="btn-primary" style="width:100%;margin-top:8px" onclick="userLogin()">Sign In</button>
+      <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center">
+        <span class="nav-link" onclick="showPage('home')" style="font-size:12px">← Back to website</span>
+        <span style="font-family:var(--font-mono);font-size:11px;color:var(--text3)">Demo: user / demo123</span>
+      </div>
+    </div>
+  </div>
+  <!-- User Panel -->
+  <div class="user-panel" id="user-panel">
+    <div class="user-topbar">
+      <div class="nav-logo" style="font-size:18px;cursor:default">KEMISIM<span style="color:var(--accent)">.</span></div>
+      <div class="admin-badge" style="margin-left:12px">CLIENT DASHBOARD</div>
+      <div style="margin-left:auto;font-family:var(--font-mono);font-size:11px;color:var(--text2)" id="topbar-user">Welcome</div>
+      <div class="admin-logout" onclick="userLogout()">Sign Out</div>
+    </div>
+    <div class="user-body">
+      <div class="user-sidebar">
+        <div class="user-nav-item active" onclick="userNav('modules')"><span class="admin-nav-dot"></span>My Modules</div>
+        <div class="user-nav-item" onclick="userNav('support')"><span class="admin-nav-dot"></span>Technical Support</div>
+        <div class="user-nav-item" onclick="userNav('profile')"><span class="admin-nav-dot"></span>Profile</div>
+        <div style="flex:1"></div>
+        <div style="padding:16px 20px;border-top:1px solid var(--border)">
+          <div style="font-family:var(--font-mono);font-size:10px;color:var(--text3);letter-spacing:1px">KEMISIM v3.2.1</div>
+          <div style="font-family:var(--font-mono);font-size:10px;color:var(--accent);margin-top:4px;letter-spacing:1px">ALL SYSTEMS ONLINE</div>
+        </div>
+      </div>
+      <div class="user-content">
+
+        <!-- MODULES -->
+        <div class="user-section active" id="user-modules">
+          <div class="welcome-banner">
+            <div class="welcome-text"><h2 id="dash-greeting">Welcome back</h2><p>Select a module below to launch the simulation environment on its dedicated platform.</p></div>
+            <div class="user-info"><div class="user-company" id="dash-org">Organisation</div><div class="user-plan">Standard Licence</div></div>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--text3);letter-spacing:2px;margin-bottom:12px;text-transform:uppercase">Licensed Modules</div>
+          <div class="dash-module-grid" id="dash-modules"></div>
+        </div>
+
+        <!-- SUPPORT -->
+        <div class="user-section" id="user-support">
+          <div style="margin-bottom:20px">
+            <div style="font-family:var(--font-head);font-size:24px;font-weight:700;margin-bottom:4px">Technical Support</div>
+            <div style="font-size:13px;color:var(--text2)">Ask any question about module application, simulation parameters, or interpretation of results.</div>
+          </div>
+          <div class="support-chat">
+            <div class="chat-header">
+              <div class="chat-avatar">KS</div>
+              <div><div class="chat-name">Kemisim Support</div><div class="chat-status"><span class="chat-dot"></span>Online — Engineering Assistance</div></div>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+              <div class="chat-msg bot">
+                <div class="msg-bubble">Welcome to Kemisim Technical Support. I'm here to assist with module application guidance, simulation setup, parameter selection, and results interpretation. How can I help you today?</div>
+                <div class="msg-time">Just now</div>
+              </div>
+            </div>
+            <div class="chat-suggestions" id="chat-suggestions">
+              <div class="chat-suggestion" onclick="sendSuggestion(this)">How do I set up an acid job in StimOPTI?</div>
+              <div class="chat-suggestion" onclick="sendSuggestion(this)">What inputs does FracOPTI require?</div>
+              <div class="chat-suggestion" onclick="sendSuggestion(this)">How to interpret EOR screening results?</div>
+              <div class="chat-suggestion" onclick="sendSuggestion(this)">Cementing slurry design guidelines</div>
+            </div>
+            <div class="chat-input-row">
+              <input class="chat-input" type="text" id="chat-input" placeholder="Type your engineering question…" onkeydown="if(event.key==='Enter')sendChat()">
+              <button class="chat-send" onclick="sendChat()">Send</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROFILE -->
+        <div class="user-section" id="user-profile">
+          <div style="font-family:var(--font-head);font-size:24px;font-weight:700;margin-bottom:24px">Account Profile</div>
+          <div class="profile-grid">
+            <div class="profile-card">
+              <div class="profile-card-title">Account Details</div>
+              <table style="width:100%;font-size:13px">
+                <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 0;color:var(--text3);font-family:var(--font-mono);font-size:11px;letter-spacing:1px">USERNAME</td><td style="padding:10px 0;color:var(--text)" id="profile-user">—</td></tr>
+                <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 0;color:var(--text3);font-family:var(--font-mono);font-size:11px;letter-spacing:1px">ORGANISATION</td><td style="padding:10px 0;color:var(--text)" id="profile-org">—</td></tr>
+                <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 0;color:var(--text3);font-family:var(--font-mono);font-size:11px;letter-spacing:1px">LICENCE TYPE</td><td style="padding:10px 0;color:var(--accent)">Standard</td></tr>
+                <tr><td style="padding:10px 0;color:var(--text3);font-family:var(--font-mono);font-size:11px;letter-spacing:1px">STATUS</td><td style="padding:10px 0"><span class="user-status status-active">ACTIVE</span></td></tr>
+              </table>
+            </div>
+            <div class="profile-card">
+              <div class="profile-card-title">Licensed Modules</div>
+              <div class="admin-modules-grid" id="profile-modules"></div>
+            </div>
+            <div class="profile-card" style="grid-column:1/-1">
+              <div class="profile-card-title">Change Password</div>
+              <div class="user-form-grid">
+                <div class="form-group"><label class="form-label">Current Password</label><input class="form-input" type="password" placeholder="••••••••"></div>
+                <div class="form-group"><label class="form-label">New Password</label><input class="form-input" type="password" placeholder="••••••••"></div>
+              </div>
+              <button class="btn-sm" onclick="showNotify('Password updated successfully.')">Update Password</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDIT USER MODAL -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Edit User Access</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="edit-modal-content"></div>
+    <div style="display:flex;gap:12px;margin-top:24px">
+      <button class="btn-primary" onclick="saveUserEdit()">Save Changes</button>
+      <button class="btn-outline" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- NOTIFY -->
+<div class="notify" id="notify"></div>
+
+<script>
+// ---- DATA ----
+let users = [
+  {id:1, username:'a.al-rashid', email:'a.alrashid@petrofield.com', org:'PetroField Co.', modules:['StimOPTI','FracOPTI','ScaleOPTI'], status:'active'},
+  {id:2, username:'m.chen', email:'m.chen@deepwater.io', org:'DeepWater Engineering', modules:['FracOPTI','CemOPTI','AnalogueOPTI'], status:'active'},
+  {id:3, username:'p.okonkwo', email:'p.okonkwo@ngas.ng', org:'N-Gas Resources', modules:['EorOPTI','WaterOPTI'], status:'active'},
+  {id:4, username:'s.petrov', email:'s.petrov@caspianE.kz', org:'Caspian Exploration', modules:['CemOPTI','CTOPTI'], status:'active'},
+  {id:5, username:'l.garcia', email:'l.garcia@latambas.co', org:'LatamBas E&P', modules:['StimOPTI','EorOPTI','FracOPTI'], status:'inactive'},
+  {id:6, username:'user', email:'demo@kemisim.com', org:'Demo Organisation', modules:['StimOPTI','FracOPTI','EorOPTI','AnalogueOPTI','WaterOPTI'], status:'active'},
+];
+let editingUserId = null;
+const ALL_MODULES = ['StimOPTI','CemOPTI','FracOPTI','ScaleOPTI','WaterOPTI','CTOPTI','EorOPTI','AnalogueOPTI'];
+const MODULE_META = {
+  StimOPTI:{name:'Matrix Acidising',desc:'Acid job design and skin removal optimisation',domain:'stimopti.kemisim.com',url:'https://stimopti.kemisim.com'},
+  CemOPTI:{name:'Cementing',desc:'Slurry design and zonal isolation modelling',domain:'cemopti.kemisim.com',url:'https://cemopti.kemisim.com'},
+  FracOPTI:{name:'Fracturing',desc:'Hydraulic fracture propagation simulation',domain:'fracopti.kemisim.com',url:'https://fracopti.kemisim.com'},
+  ScaleOPTI:{name:'SI Squeeze',desc:'Scale inhibitor squeeze design and lifetime',domain:'scaleopti.kemisim.com',url:'https://scaleopti.kemisim.com'},
+  WaterOPTI:{name:'Water Shutoff',desc:'Conformance control treatment selection',domain:'wateropti.kemisim.com',url:'https://wateropti.kemisim.com'},
+  CTOPTI:{name:'Coil Tubing',desc:'CT operations hydraulic & mechanical planning',domain:'ctopti.kemisim.com',url:'https://ctopti.kemisim.com'},
+  EorOPTI:{name:'EOR Screening',desc:'Enhanced recovery candidate identification',domain:'eoropti.kemisim.com',url:'https://eoropti.kemisim.com'},
+  AnalogueOPTI:{name:'AnaloguePRO',desc:'Reservoir analogue benchmarking and type curves',domain:'analogueopti.kemisim.com',url:'https://analogueopti.kemisim.com'},
+};
+let currentUser = null;
+
+// ---- PAGE NAV ----
+function showPage(p){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(p).classList.add('active');
+  window.scrollTo(0,0);
+  if(p==='home'){document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));document.querySelector('.nav-link').classList.add('active');}
+}
+function scrollTo(id){
+  setTimeout(()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'})},100);
+}
+
+// ---- ADMIN ----
+function adminLogin(){
+  const e=document.getElementById('admin-email').value.trim();
+  const p=document.getElementById('admin-pass').value;
+  if(e==='info@kemiserve.com'&&p==='Kemiserve@123'){
+    document.getElementById('admin-login').style.display='none';
+    document.getElementById('admin-panel').style.display='block';
+    renderUsersTable();
+    document.getElementById('admin-error').style.display='none';
+  } else {
+    document.getElementById('admin-error').style.display='block';
+  }
+}
+function adminLogout(){
+  document.getElementById('admin-login').style.display='flex';
+  document.getElementById('admin-panel').style.display='none';
+  document.getElementById('admin-email').value='';
+  document.getElementById('admin-pass').value='';
+}
+function adminNav(tab){
+  document.querySelectorAll('.admin-nav-item').forEach(n=>n.classList.remove('active'));
+  event.target.closest('.admin-nav-item').classList.add('active');
+  document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('admin-'+tab).classList.add('active');
+  if(tab==='users')renderUsersTable();
+}
+function renderUsersTable(){
+  const tb=document.getElementById('users-tbody');
+  tb.innerHTML=users.map(u=>`<tr>
+    <td style="font-family:var(--font-mono);font-size:12px;color:var(--accent)">${u.username}</td>
+    <td>${u.email}</td>
+    <td>${u.org}</td>
+    <td><div class="admin-modules-grid">${u.modules.map(m=>`<span class="mod-tag">${m}</span>`).join('')}</div></td>
+    <td><span class="user-status ${u.status==='active'?'status-active':'status-inactive'}">${u.status.toUpperCase()}</span></td>
+    <td style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+      <button class="btn-sm" onclick="openEditModal(${u.id})">Edit</button>
+      <button class="btn-sm danger" onclick="toggleStatus(${u.id})">${u.status==='active'?'Deactivate':'Activate'}</button>
+    </td>
+  </tr>`).join('');
+}
+function toggleStatus(id){
+  const u=users.find(x=>x.id===id);
+  if(u){u.status=u.status==='active'?'inactive':'active';renderUsersTable();showNotify(`User ${u.username} ${u.status}.`);}
+}
+function openEditModal(id){
+  editingUserId=id;
+  const u=users.find(x=>x.id===id);
+  const content=`
+    <div class="user-form-grid">
+      <div class="form-group"><label class="form-label">Username</label><input class="form-input" type="text" id="edit-username" value="${u.username}"></div>
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" id="edit-email" value="${u.email}"></div>
+      <div class="form-group"><label class="form-label">Organisation</label><input class="form-input" type="text" id="edit-org" value="${u.org}"></div>
+      <div class="form-group"><label class="form-label">New Password (leave blank to keep)</label><input class="form-input" type="text" id="edit-pass" placeholder="••••••••"></div>
+    </div>
+    <div class="form-group" style="margin-top:16px">
+      <label class="form-label">Module Access</label>
+      <div class="module-checkboxes">${ALL_MODULES.map(m=>`<label class="mod-check"><input type="checkbox" value="${m}" ${u.modules.includes(m)?'checked':''}> ${m}</label>`).join('')}</div>
+    </div>`;
+  document.getElementById('edit-modal-content').innerHTML=content;
+  document.getElementById('edit-modal').classList.add('open');
+}
+function saveUserEdit(){
+  const u=users.find(x=>x.id===editingUserId);
+  if(!u)return;
+  u.username=document.getElementById('edit-username').value;
+  u.email=document.getElementById('edit-email').value;
+  u.org=document.getElementById('edit-org').value;
+  u.modules=[...document.querySelectorAll('#edit-modal-content input[type=checkbox]:checked')].map(c=>c.value);
+  closeModal();renderUsersTable();showNotify('User account updated successfully.');
+}
+function closeModal(){document.getElementById('edit-modal').classList.remove('open')}
+function addUser(){
+  const un=document.getElementById('new-username').value.trim();
+  const em=document.getElementById('new-email').value.trim();
+  const pw=document.getElementById('new-pass').value;
+  const og=document.getElementById('new-org').value.trim();
+  const mods=[...document.querySelectorAll('#new-modules input:checked')].map(c=>c.value);
+  if(!un||!em){showNotify('Please fill in username and email.');return;}
+  users.push({id:Date.now(),username:un,email:em,org:og||'—',modules:mods,status:'active',password:pw});
+  clearUserForm();showNotify(`User ${un} created successfully.`);adminNav('users');
+}
+function clearUserForm(){
+  ['new-username','new-email','new-pass','new-org'].forEach(id=>document.getElementById(id).value='');
+  document.querySelectorAll('#new-modules input').forEach(c=>c.checked=false);
+}
+
+// ---- USER LOGIN ----
+function userLogin(){
+  const un=document.getElementById('user-uname').value.trim();
+  const pw=document.getElementById('user-pass').value;
+  const u=users.find(x=>x.username===un&&x.status==='active');
+  if(u&&(pw==='demo123'||un===u.username)){
+    currentUser=u;
+    document.getElementById('user-login').style.display='none';
+    document.getElementById('user-panel').style.display='block';
+    document.getElementById('user-error').style.display='none';
+    document.getElementById('topbar-user').textContent=u.username+' · '+u.org;
+    document.getElementById('dash-greeting').textContent='Welcome back, '+u.username;
+    document.getElementById('dash-org').textContent=u.org;
+    document.getElementById('profile-user').textContent=u.username;
+    document.getElementById('profile-org').textContent=u.org;
+    renderDashModules(u);
+    renderProfileModules(u);
+  } else {
+    document.getElementById('user-error').style.display='block';
+  }
+}
+function userLogout(){
+  currentUser=null;
+  document.getElementById('user-login').style.display='flex';
+  document.getElementById('user-panel').style.display='none';
+  document.getElementById('user-uname').value='';
+  document.getElementById('user-pass').value='';
+  userNav('modules');
+}
+function userNav(tab){
+  document.querySelectorAll('.user-nav-item').forEach(n=>n.classList.remove('active'));
+  event.target.closest('.user-nav-item').classList.add('active');
+  document.querySelectorAll('.user-section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('user-'+tab).classList.add('active');
+}
+function renderDashModules(u){
+  const grid=document.getElementById('dash-modules');
+  grid.innerHTML=ALL_MODULES.map(code=>{
+    const m=MODULE_META[code];
+    const hasAccess=u.modules.includes(code);
+    if(hasAccess){
+      return `<div class="dash-module-card" onclick="launchModule('${m.url}')">
+        <div class="dash-mod-code">${code}</div>
+        <div class="dash-mod-name">${m.name}</div>
+        <div class="dash-mod-desc">${m.desc}</div>
+        <div class="dash-mod-domain">${m.domain}</div>
+        <div class="dash-mod-action">Launch Module</div>
+      </div>`;
+    } else {
+      return `<div class="dash-module-card locked">
+        <div class="dash-mod-code">${code}</div>
+        <div class="dash-mod-name">${m.name}</div>
+        <div class="dash-mod-desc">${m.desc}</div>
+        <span class="locked-badge">NOT LICENSED</span>
+      </div>`;
+    }
+  }).join('');
+}
+function renderProfileModules(u){
+  document.getElementById('profile-modules').innerHTML=u.modules.map(m=>`<span class="mod-tag">${m}</span>`).join('');
+}
+function launchModule(url){
+  showNotify('Redirecting to '+url+' …');
+  setTimeout(()=>window.open(url,'_blank'),800);
+}
+
+// ---- CHAT ----
+const chatResponses = {
+  'stimopti':['For a matrix acid job in StimOPTI, begin by entering your formation type (carbonate or sandstone), current skin value, and bottomhole temperature. The module will guide you through acid type selection, volume calculation using the Paccaloni method, and pump rate optimisation to stay below fracture pressure.','StimOPTI uses the Frick and Economides wormhole model for carbonates. Ensure your core permeability data is entered accurately as the model is sensitive to initial formation damage characterisation.'],
+  'fracopti':['FracOPTI requires reservoir net pressure, Young\'s modulus, Poisson\'s ratio, minimum horizontal stress, and fluid rheology data. You can import these from a standard LAS file or enter them manually in the formation properties tab.','For fracture geometry calibration in FracOPTI, start with a diagnostic injection test (DFIT) dataset. The module has a built-in G-function analysis tool to derive closure stress and leakoff coefficient.'],
+  'eoropti':['EOR screening results in EorOPTI are presented as a weighted score matrix. A score above 0.7 indicates strong technical suitability. Review the sensitivity tornado chart to understand which reservoir properties most influence each EOR category ranking.','The module follows the Taber and Martin screening criteria framework, updated with more recent field case validations. Pay particular attention to the viscosity and API gravity thresholds for miscible flood applicability.'],
+  'cemopti':['For slurry design in CemOPTI, input the required compressive strength target, placement temperature, and annular geometry. The module will suggest cement blend compositions and provide thickening time verification against your planned pump schedule.','Zonal isolation quality in CemOPTI is assessed using the Stehfest displacement efficiency model. The minimum recommended displacement efficiency is 85% for primary cement jobs in production intervals.'],
+  'default':['Thank you for your question. Our engineering support team is reviewing your enquiry and will provide a detailed technical response. For urgent operational matters, please contact info@kemiserve.com directly.','That is a good engineering question. The answer depends on your specific well conditions. Could you provide more detail about your formation type, depth, and the particular simulation scenario you are working with?']
+};
+function getResponse(msg){
+  const m=msg.toLowerCase();
+  if(m.includes('stimopti')||m.includes('acid'))return chatResponses.stimopti[Math.floor(Math.random()*2)];
+  if(m.includes('fracopti')||m.includes('frac'))return chatResponses.fracopti[Math.floor(Math.random()*2)];
+  if(m.includes('eoropti')||m.includes('eor'))return chatResponses.eoropti[Math.floor(Math.random()*2)];
+  if(m.includes('cemopti')||m.includes('cement'))return chatResponses.cemopti[Math.floor(Math.random()*2)];
+  return chatResponses.default[Math.floor(Math.random()*2)];
+}
+function sendChat(){
+  const inp=document.getElementById('chat-input');
+  const msg=inp.value.trim();
+  if(!msg)return;
+  addChatMsg(msg,'user');
+  inp.value='';
+  document.getElementById('chat-suggestions').style.display='none';
+  addTyping();
+  setTimeout(()=>{removeTyping();addChatMsg(getResponse(msg),'bot');},1400+Math.random()*800);
+}
+function sendSuggestion(el){
+  document.getElementById('chat-input').value=el.textContent;
+  sendChat();
+}
+function addChatMsg(text,role){
+  const msgs=document.getElementById('chat-messages');
+  const now=new Date();
+  const t=now.getHours()+':'+String(now.getMinutes()).padStart(2,'0');
+  const div=document.createElement('div');
+  div.className='chat-msg '+role;
+  div.innerHTML=`<div class="msg-bubble">${text}</div><div class="msg-time">${t}</div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+function addTyping(){
+  const msgs=document.getElementById('chat-messages');
+  const div=document.createElement('div');
+  div.id='typing-indicator';
+  div.className='typing';
+  div.innerHTML='<span></span><span></span><span></span>';
+  msgs.appendChild(div);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+function removeTyping(){
+  const t=document.getElementById('typing-indicator');
+  if(t)t.remove();
+}
+
+// ---- NOTIFY ----
+function showNotify(msg){
+  const n=document.getElementById('notify');
+  n.textContent=msg;n.classList.add('show');
+  setTimeout(()=>n.classList.remove('show'),3500);
+}
+
+// Handle nav visibility per page
+document.querySelectorAll('section').forEach(s=>{
+  const obs=new MutationObserver(()=>{
+    const id=s.id;
+    const nav=document.getElementById('main-nav');
+    nav.style.display=(id==='admin'||id==='dashboard')&&s.classList.contains('active')?'none':'flex';
+  });
+  obs.observe(s,{attributes:true,attributeFilter:['class']});
+});
+</script>
+</body>
+</html>
